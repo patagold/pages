@@ -114,6 +114,8 @@ footer .main { margin-inline-start: auto; }
 .wallet .cash { align-content: end; gap: .15rem; }
 .tray { --k: .76; }
 .sale .face.bill { width: 13rem; }
+.reading { outline: .3rem solid #7a6bb0 !important; outline-offset: .3rem; border-radius: .6rem; }
+.ask .reading, .home h1.reading, .home p.reading { align-self: center; width: fit-content; margin-inline: auto; padding-inline: .8rem; outline-offset: 0; }
 .credit { font-size: 1rem; text-align: center; color: var(--soft); }
 .cash.tip { outline: 5px solid #e08a00; outline-offset: 5px; }
 
@@ -184,14 +186,14 @@ footer .main { margin-inline-start: auto; }
 .end p { font-size: 1.9rem; max-width: 44rem; }
 .end .opts { margin-top: 1rem; }
 
-dialog { border: 0; border-radius: 1.2rem; padding: 1.8rem 2.2rem; color: var(--ink); width: 44rem; max-width: 94vw; max-height: 94vh; font-size: 1.25rem; }
+dialog { border: 0; border-radius: 1.2rem; padding: 1.8rem 2.2rem; color: var(--ink); width: 62rem; max-width: 94vw; max-height: 94vh; font-size: 1.25rem; }
 dialog::backdrop { background: rgba(20, 40, 52, .5); }
 dialog h2 { font-size: 1.8rem; margin-bottom: .8rem; }
-fieldset { border: 0; border-top: 2px solid var(--wall); margin: 0; padding: .8rem 0; display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; }
+fieldset { border: 0; border-top: 2px solid var(--wall); margin: 0; padding: .45rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; }
 legend { float: inline-start; width: 100%; font-weight: 700; padding: 0; }
 label { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
 label input { width: 1.6rem; height: 1.6rem; accent-color: var(--main); }
-dialog .btn { margin-top: .6rem; width: 100%; }
+dialog .btn { margin-top: .4rem; width: 100%; position: sticky; bottom: 0; }
 
 @media (max-width: 800px) {
   html { font-size: 11px; }
@@ -285,7 +287,7 @@ const TEXT = {
     station: { pay: 'משלמים בקופה', change: 'עודף ומחירים', need: 'צריך או רוצה', save: 'חוסכים למטרה' },
     tasks: '5 משימות', did: '✓ סיימנו', step: (a, b) => `משימה ${a} מתוך ${b}`,
     home: 'לתחנות', hint: 'רמז', check: 'בדיקה', next: 'המשך', again: 'עוד פעם',
-    speak: 'הקראה', full: 'מסך מלא', settings: 'הגדרות למורה',
+    speak: 'הקראה', stop: 'עצירה', inJar: 'בקופה יש', sample: 'שלמו בדיוק 13 ₪. המחיר 1 ₪.', full: 'מסך מלא', settings: 'הגדרות למורה',
     money: n => `${n} ₪`, yes: 'נכון.', notYet: 'עוד לא.', pickFirst: 'קודם בוחרים תשובה.',
     payAsk: n => `שלמו בדיוק ${n} ₪.`, paySub: 'נוגעים בכסף. נגיעה במגש מחזירה אותו.',
     price: 'המחיר', tray: 'המגש', inTray: 'במגש יש', clear: 'לרוקן',
@@ -307,7 +309,7 @@ const TEXT = {
     left: 'נשאר', budget: 'היה לנו', noMoney: 'אין מספיק כסף למוצר הזה. אפשר להחזיר מוצר אחר.',
     shopMiss: s => `חסר משהו שצריך: ${s}.`, shopMissSoft: 'יש עוד דברים שצריך.', shopHint1: n => `יש ${n} דברים שצריך לקנות.`, shopHint2: 'עכשיו רואים מה צריך.',
     shopOk: n => n === 0 ? 'קניתם כל מה שצריך. לא נשאר כסף.' : `קניתם כל מה שצריך. נשארו ${n} ₪.`,
-    goalAsk: 'למה נחסוך?', goalSub: 'לחסוך = לשמור כסף ולקנות אחר כך.', goalHint: 'כל בחירה טובה. בחרו מוצר אחד.',
+    goalAsk: 'בשביל מה נחסוך?', goalSub: 'לחסוך = לשמור כסף ולקנות אחר כך.', goalHint: 'כל בחירה טובה. בחרו מוצר אחד.',
     goalOk: (s, n) => `המטרה: ${s}. המחיר ${n} ₪.`,
     weekAsk: 'כמה כסף נשמור כל שבוע?', weekSub: (s, n) => `המטרה: ${s}, ${n} ₪.`, weekHint: 'כל בחירה טובה. בחרו סכום אחד.',
     weekOk: n => `כל שבוע נשמור ${n} ₪.`, perWeek: n => `${n} ₪ בשבוע`,
@@ -322,7 +324,7 @@ const TEXT = {
       pay: 'למדנו לשלם את הסכום המדויק.', change: 'למדנו למצוא מחיר זול ולחשב עודף.',
       need: 'למדנו לקנות קודם מה שצריך.', save: 'למדנו לשמור כסף כל שבוע עד שמגיעים למטרה.'
     },
-    set: { range: 'סכומים', upTo: n => `עד ${n} ₪`, show: 'תחנות שמוצגות', extra: 'תוספות', grow: 'הכסף גדל: הבנק מוסיף 1 ₪ כל שבוע', sound: 'צליל שקט אחרי תשובה נכונה', lang: 'שפה', done: 'שמירה וסגירה', noVoice: 'לא נמצא במחשב הזה קול להקראה בעברית.' },
+    set: { range: 'סכומים', upTo: n => `עד ${n} ₪`, show: 'תחנות שמוצגות', extra: 'תוספות', grow: 'הכסף גדל: הבנק מוסיף 1 ₪ כל שבוע', sound: 'צליל שקט אחרי תשובה נכונה', voice: 'הקראה', auto: 'להקריא לבד כל משימה וכל תשובה', slow: 'לאט', normal: 'רגיל', test: 'השמעת דוגמה', lang: 'שפה', done: 'שמירה וסגירה', noVoice: 'לא נמצא במחשב הזה קול להקראה בעברית.' },
     item: {
       apple: 'תפוח', notebook: 'מחברת', sandwich: 'כריך', ball: 'כדור', book: 'ספר', icecream: 'גלידה', puzzle: 'פאזל',
       shirt: 'חולצה', backpack: 'ילקוט', water: 'מים', candy: 'סוכרייה', medicine: 'תרופה', car: 'מכונית צעצוע', coat: 'מעיל בחורף',
@@ -342,7 +344,7 @@ const TEXT = {
     station: { pay: 'Paying at the shop', change: 'Change and prices', need: 'Need or want', save: 'Saving for a goal' },
     tasks: '5 tasks', did: '✓ Finished', step: (a, b) => `Task ${a} of ${b}`,
     home: 'Stations', hint: 'Hint', check: 'Check', next: 'Next', again: 'Again',
-    speak: 'Read aloud', full: 'Full screen', settings: 'Teacher settings',
+    speak: 'Read aloud', stop: 'Stop', inJar: 'In the jar', sample: 'Pay exactly 13 ₪. The price is 1 ₪.', full: 'Full screen', settings: 'Teacher settings',
     money: n => `${n} ₪`, yes: 'Correct.', notYet: 'Not yet.', pickFirst: 'Choose an answer first.',
     payAsk: n => `Pay exactly ${n} ₪.`, paySub: 'Touch the money. Touch it in the tray to take it back.',
     price: 'Price', tray: 'Tray', inTray: 'In the tray', clear: 'Empty',
@@ -378,7 +380,7 @@ const TEXT = {
       pay: 'We learned to pay the exact amount.', change: 'We learned to find a lower price and work out change.',
       need: 'We learned to buy what we need first.', save: 'We learned to save each week until we reach a goal.'
     },
-    set: { range: 'Amounts', upTo: n => `Up to ${n} ₪`, show: 'Stations shown', extra: 'Extras', grow: 'Money grows: the bank adds 1 ₪ each week', sound: 'Quiet sound after a correct answer', lang: 'Language', done: 'Save and close', noVoice: 'No English voice was found on this computer.' },
+    set: { range: 'Amounts', upTo: n => `Up to ${n} ₪`, show: 'Stations shown', extra: 'Extras', grow: 'Money grows: the bank adds 1 ₪ each week', sound: 'Quiet sound after a correct answer', voice: 'Read aloud', auto: 'Read every task and answer automatically', slow: 'Slow', normal: 'Normal', test: 'Play a sample', lang: 'Language', done: 'Save and close', noVoice: 'No English voice was found on this computer.' },
     item: {
       apple: 'Apple', notebook: 'Notebook', sandwich: 'Sandwich', ball: 'Ball', book: 'Book', icecream: 'Ice cream', puzzle: 'Puzzle',
       shirt: 'Shirt', backpack: 'School bag', water: 'Water', candy: 'Candy', medicine: 'Medicine', car: 'Toy car', coat: 'Coat in winter',
@@ -394,6 +396,36 @@ const TEXT = {
     }
   }
 };
+
+/* איך להקריא: אם מילה נשמעת לא נכון, מוסיפים כאן שורה עם הכתוב ועם מה שייאמר במקומו. */
+const SAY_AS = {
+  he: [['שלמו בדיוק', 'צריך לשלם בדיוק'], ['חסכו עד', 'צריך לחסוך עד'], [' = ', ', כלומר, ']],
+  en: [[' = ', ' means ']]
+};
+const ONES = {
+  m: ['אפס', 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה', 'תשעה', 'עשרה'],
+  f: ['אפס', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה', 'תשע', 'עשר']
+};
+const TENS = ['', '', 'עשרים', 'שלושים', 'ארבעים', 'חמישים', 'שישים', 'שבעים', 'שמונים', 'תשעים'];
+function hebNumber(n, g) {
+  if (n <= 10) return ONES[g][n];
+  if (n < 20) return (n === 12 ? (g === 'm' ? 'שנים' : 'שתים') : ONES[g][n - 10]) + (g === 'm' ? ' עשר' : ' עשרה');
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ' ו' + ONES[g][n % 10] : '');
+  if (n === 100) return 'מאה';
+  return n < 200 ? 'מאה ' + (n % 100 <= 20 || n % 10 === 0 ? 'ו' : '') + hebNumber(n - 100, g) : String(n);
+}
+function spoken(text, lang) {
+  let t = text.replace(/\s+/g, ' ').trim();
+  for (const [a, b] of SAY_AS[lang]) t = t.split(a).join(b);
+  if (lang === 'en') return t.replace(/\b1 ₪/g, '1 shekel').replace(/₪/g, 'shekels');
+  return t.replace(/([מלבהכ])-(?=\d)/g, '$1')
+    .replace(/(\d+) (₪|שבועות|דברים)/g, (_, d, w) => {
+      const word = w === '₪' ? 'שקלים' : w;
+      if (+d === 1 && w === '₪') return 'שקל אחד';
+      return (+d === 2 ? 'שני' : hebNumber(+d, 'm')) + ' ' + word;
+    })
+    .replace(/\d+/g, d => hebNumber(+d, 'f'));
+}
 
 const sum = a => a.reduce((x, y) => x + y, 0);
 const nextCash = (left, max) => CASH.filter(c => c <= left && c <= max).pop();
@@ -461,7 +493,7 @@ const STATION_PIC = { pay: 'shopcart', change: 'tags', need: 'scale', save: 'jar
 
 const $ = id => document.getElementById(id);
 const KEY = 'money-class-settings';
-let cfg = { range: 100, lang: 'he', grow: false, sound: false, show: STATIONS.slice() };
+let cfg = { range: 100, lang: 'he', grow: false, sound: false, auto: false, rate: 'normal', show: STATIONS.slice() };
 try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const finished = {};
 let S = { screen: 'home' };
@@ -469,13 +501,15 @@ let tasks = [];
 let feedback = null;
 let lockUntil = 0;
 let voice = null;
+let voices = [];
+let reading = null;
 let L = TEXT[cfg.lang];
 
 const pic = name => `<svg class="pic" viewBox="0 0 96 96" aria-hidden="true">${PICS[name]}</svg>`;
 const face = v => `<img class="face v${v}${v >= 20 ? ' bill' : ''}" src="${PHOTOS[v]}" alt="${L.money(v)}" decoding="sync" draggable="false">`;
 const opt = (key, inner, cls = '') =>
-  `<button class="opt ${cls} ${S.sel === key ? 'on' : ''}" data-act="pick" data-v="${key}" aria-pressed="${S.sel === key}">${inner}</button>`;
-const shelfItem = (item, tag) => `<div class="good">${pic(item)}<div class="tag">${tag}</div></div>`;
+  `<button data-read class="opt ${cls} ${S.sel === key ? 'on' : ''}" data-act="pick" data-v="${key}" aria-pressed="${S.sel === key}">${inner}</button>`;
+const shelfItem = (item, tag) => `<div class="good" data-read><span data-word="${L.item[item]}">${pic(item)}</span><div class="tag">${tag}</div></div>`;
 const task = () => tasks[S.task];
 const goal = () => SAVE[cfg.range].goals[S.goal];
 const perWeek = () => S.weekly + (cfg.grow ? 1 : 0);
@@ -547,9 +581,9 @@ const TYPES = {
   },
   change: {
     ask: () => L.chAsk, sub: () => L.chSub,
-    stage: t => `<div class="sale"><div>${pic(t.item)}${L.item[t.item]}</div>
-        <div>${L.price}<div class="tag">${L.money(t.price)}</div></div>
-        <div>${L.wePaid}${face(t.paid)}</div></div>
+    stage: t => `<div class="sale"><div data-read>${pic(t.item)}${L.item[t.item]}</div>
+        <div data-read>${L.price}<div class="tag">${L.money(t.price)}</div></div>
+        <div data-read>${L.wePaid}${face(t.paid)}</div></div>
       ${S.hint || S.done ? numberLine(t.price, t.paid, S.hint >= 2 || S.done) : ''}
       <div class="opts">${t.options.map(n => opt(n, L.money(n))).join('')}</div>`,
     check: t => choose(() => S.sel === t.paid - t.price
@@ -559,7 +593,7 @@ const TYPES = {
   },
   sort: {
     ask: () => L.sortAsk, sub: t => KIND[t.cards[S.card]] === 'both' ? L.bothSub : L.sortSub,
-    stage: t => `<div class="big"><span style="font-size:1.25rem;font-weight:600">${L.card(S.card + 1, t.cards.length)}</span>${pic(t.cards[S.card])}${L.item[t.cards[S.card]]}</div>
+    stage: t => `<div class="big" data-read><span style="font-size:1.25rem;font-weight:600">${L.card(S.card + 1, t.cards.length)}</span>${pic(t.cards[S.card])}${L.item[t.cards[S.card]]}</div>
       <div class="opts">${opt('need', L.need, 'wide')}${opt('want', L.want, 'wide')}</div>`,
     check: t => choose(() => {
       const id = t.cards[S.card];
@@ -573,8 +607,8 @@ const TYPES = {
   },
   basket: {
     ask: t => L.shopAsk(t.budget), sub: () => L.shopSub,
-    stage: t => `<div class="purse"><div class="tag"><small>${L.budget}</small>${L.money(t.budget)}</div><div class="tag"><small>${L.left}</small>${L.money(basketLeft(t))}</div></div>
-      <div class="wares">${t.items.map(([id, p]) => `<button class="ware ${S.basket.includes(id) ? 'on' : ''}" data-act="ware" data-v="${id}" aria-pressed="${S.basket.includes(id)}">${pic(id)}${L.item[id]}<b>${L.money(p)}</b><em>${(S.hint >= 2 || S.done) && KIND[id] === 'need' ? L.need : ''}</em></button>`).join('')}</div>`,
+    stage: t => `<div class="purse"><div class="tag" data-read><small>${L.budget}</small>${L.money(t.budget)}</div><div class="tag" data-read><small>${L.left}</small>${L.money(basketLeft(t))}</div></div>
+      <div class="wares">${t.items.map(([id, p]) => `<button data-read class="ware ${S.basket.includes(id) ? 'on' : ''}" data-act="ware" data-v="${id}" aria-pressed="${S.basket.includes(id)}">${pic(id)}${L.item[id]}<b>${L.money(p)}</b><em>${(S.hint >= 2 || S.done) && KIND[id] === 'need' ? L.need : ''}</em></button>`).join('')}</div>`,
     check(t) {
       const miss = t.items.filter(([id]) => KIND[id] === 'need' && !S.basket.includes(id));
       if (!miss.length) return { ok: true, msg: `${L.yes} ${L.shopOk(basketLeft(t))}` };
@@ -600,7 +634,7 @@ const TYPES = {
       const have = S.weeks * perWeek();
       const pct = n => Math.min(100, n / goal()[1] * 100);
       return `<div class="save"><div class="good">${pic(goal()[0])}</div>
-        <div class="jar"><div class="fill" data-to="${pct(have)}" style="height:${pct(S.shown || 0)}%"></div><b>${L.money(have)}</b></div>
+        <div class="jar" data-read data-word="${L.inJar}"><div class="fill" data-to="${pct(have)}" style="height:${pct(S.shown || 0)}%"></div><b>${L.money(have)}</b></div>
         <div class="log">${weekLog()}<button class="btn" data-act="week" ${have >= goal()[1] ? 'disabled style="opacity:.45"' : ''}>${L.addWeek}</button></div></div>`;
     },
     check() {
@@ -636,7 +670,7 @@ const TYPES = {
 
 function tools() {
   const full = document.documentElement.requestFullscreen ? `<button class="tool" data-act="full">${L.full}</button>` : '';
-  const speak = voice ? `<button class="tool" data-act="speak">${L.speak}</button>` : '';
+  const speak = voice ? `<button class="tool" data-act="speak">${reading ? L.stop : L.speak}</button>` : '';
   const set = S.screen === 'home' ? `<button class="tool" data-act="settings">${L.settings}</button>` : '';
   return `<div class="tools" ${S.screen === 'task' ? '' : 'style="margin-inline-start:auto"'}>${speak}${full}${set}</div>`;
 }
@@ -709,20 +743,79 @@ function chime() {
 function findVoice() {
   if (!window.speechSynthesis) return;
   const want = cfg.lang === 'he' ? /^(he|iw)/i : /^en/i;
-  const all = speechSynthesis.getVoices().filter(v => want.test(v.lang));
-  voice = all.find(v => v.localService) || (navigator.onLine && all[0]) || null;
+  const rank = v => /natural/i.test(v.name) ? 3 : /google|enhanced|premium/i.test(v.name) ? 2 : v.localService ? 1 : 0;
+  voices = speechSynthesis.getVoices()
+    .filter(v => want.test(v.lang) && (v.localService || navigator.onLine))
+    .sort((x, y) => rank(y) - rank(x));
+  voice = voices[0] || null;
 }
 
-function speak() {
-  const parts = [...document.querySelectorAll('.home h1, .home > p:not(.credit), .ask h1, .ask p, .end h1, .end p')].map(e => e.textContent);
-  if (S.screen === 'task' && feedback) parts.push(feedback.msg);
-  const say = new SpeechSynthesisUtterance(parts.join(' ').replace(/₪/g, cfg.lang === 'he' ? 'שקלים' : 'shekels').replace(/ = /g, ', '));
-  say.voice = voice;
-  say.lang = voice.lang;
-  say.rate = .85;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(say);
+function wordsOf(el) {
+  const out = [];
+  (function walk(n) {
+    if (n.nodeType === 3) { if (n.data.trim()) out.push(n.data.trim()); return; }
+    if (n.nodeType !== 1 || n.getAttribute('aria-hidden') === 'true') return;
+    if (n.dataset.word) out.push(n.dataset.word);
+    if (n.alt) out.push(n.alt);
+    n.childNodes.forEach(walk);
+  })(el);
+  return out.join(', ');
 }
+
+function stopReading() {
+  if (!reading) return;
+  clearTimeout(reading.timer);
+  if (reading.el) reading.el.classList.remove('reading');
+  reading = null;
+  speechSynthesis.cancel();
+  labelSpeak();
+}
+function labelSpeak() {
+  const btn = document.querySelector('[data-act="speak"]');
+  if (btn) btn.textContent = reading ? L.stop : L.speak;
+}
+
+function read(parts, rate = cfg.rate) {
+  stopReading();
+  if (!voice || !parts.length) return;
+  const run = reading = { timer: 0, el: null };
+  labelSpeak();
+  const go = i => {
+    if (reading !== run) return;
+    if (run.el) run.el.classList.remove('reading');
+    if (i >= parts.length) { reading = null; labelSpeak(); return; }
+    const [text, el] = parts[i];
+    const u = run.say = new SpeechSynthesisUtterance(spoken(text, cfg.lang));
+    const used = u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = rate === 'slow' ? .7 : .9;
+    let ended = false;
+    const next = failed => {
+      if (ended || reading !== run) return;
+      ended = true;
+      if (failed) {
+        if (voice === used) { voices = voices.filter(v => v !== used); voice = voices[0] || null; }
+        if (!voice) { stopReading(); return; }
+      }
+      run.timer = setTimeout(() => go(failed ? i : i + 1), failed ? 0 : 350);
+    };
+    u.onend = () => next(false);
+    u.onerror = () => next(true);
+    run.el = el || null;
+    if (el) { el.classList.add('reading'); if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
+    speechSynthesis.speak(u);
+  };
+  go(0);
+}
+
+function screenParts() {
+  if (S.screen === 'task' && S.done) return [[feedback.msg, $('say')]];
+  const list = [...document.querySelectorAll('.home h1, .home > p:not(.credit), .door, .ask h1, .ask p, #stage [data-read], .end h1, .end p')];
+  const parts = list.map(e => [wordsOf(e), e]).filter(p => p[0]);
+  if (S.screen === 'task' && feedback) parts.push([feedback.msg, $('say')]);
+  return parts;
+}
+const speak = () => read(screenParts());
 
 function openSettings() {
   const T = L.set;
@@ -732,13 +825,15 @@ function openSettings() {
     <fieldset><legend>${T.range}</legend>${[20, 50, 100].map(n => radio('range', n, T.upTo(n))).join('')}</fieldset>
     <fieldset><legend>${T.show}</legend>${STATIONS.map(s => box('show', s, cfg.show.includes(s), L.station[s])).join('')}</fieldset>
     <fieldset><legend>${T.extra}</legend>${box('grow', 1, cfg.grow, T.grow)}${box('sound', 1, cfg.sound, T.sound)}</fieldset>
+    ${voice ? `<fieldset><legend>${T.voice}</legend>${box('auto', 1, cfg.auto, T.auto)}${radio('rate', 'normal', T.normal)}${radio('rate', 'slow', T.slow)}<button type="button" class="tool" data-act="sample">${T.test}</button></fieldset>` : ''}
     <fieldset><legend>${T.lang}</legend>${radio('lang', 'he', 'עברית')}${radio('lang', 'en', 'English')}</fieldset>
     ${voice ? '' : `<p>${T.noVoice}</p>`}<button class="btn main">${T.done}</button></form>`;
   $('settings').showModal();
 }
 $('settings').addEventListener('close', () => {
+  stopReading();
   const f = new FormData($('settings').querySelector('form'));
-  cfg = { range: +f.get('range'), lang: f.get('lang'), grow: f.has('grow'), sound: f.has('sound'), show: f.getAll('show') };
+  cfg = { range: +f.get('range'), lang: f.get('lang'), grow: f.has('grow'), sound: f.has('sound'), auto: voice ? f.has('auto') : cfg.auto, rate: f.get('rate') || cfg.rate, show: f.getAll('show') };
   try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
   L = TEXT[cfg.lang];
   findVoice();
@@ -795,7 +890,8 @@ const ACT = {
     const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
     if (p && p.catch) p.catch(() => {});
   },
-  speak, settings: openSettings
+  speak, settings: openSettings,
+  sample() { read([[L.sample]], $('settings').querySelector('[name=rate]:checked').value); }
 };
 const FROZEN = ['pick', 'cash', 'untray', 'clear', 'ware', 'week'];
 
@@ -803,8 +899,15 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   if (S.done && FROZEN.includes(el.dataset.act)) return;
-  if (window.speechSynthesis && el.dataset.act !== 'speak') speechSynthesis.cancel();
-  ACT[el.dataset.act](el.dataset.v);
+  const act = el.dataset.act;
+  const wasReading = !!reading;
+  stopReading();
+  if (act === 'speak' && wasReading) return;
+  const before = S.task + '/' + S.card + '/' + S.screen;
+  ACT[act](el.dataset.v);
+  if (!cfg.auto || S.screen === 'home') return;
+  if (['open', 'next'].includes(act) && before !== S.task + '/' + S.card + '/' + S.screen) speak();
+  else if (['check', 'hint', 'week', 'cash', 'ware'].includes(act) && feedback) read([[feedback.msg, $('say')]]);
 });
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { const had = !!voice; findVoice(); if (had !== !!voice) render(); };
 findVoice();
